@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- SEO & SHARE PREVIEW (LinkedIn, WhatsApp, dll) -->
+    <meta name="description" content="Portfolio of Rafyandi, a Software Engineer and Data Engineer with 4+ years of experience in data warehousing, ETL (Pentaho, SSIS, Talend), Power BI, Tableau and Ellipse ERP/EAM." />
+    <meta name="author" content="Rafyandi" />
+    <meta name="theme-color" content="#294770" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Rafyandi | Software & Data Engineer" />
+    <meta property="og:description" content="Data warehousing, ETL pipelines, BI dashboards and Ellipse ERP/EAM implementation." />
+    <meta property="og:image" content="assets/img/about.jpg" />
+
+    <!-- Terapkan pilihan tersimpan (dark mode, tema warna, bahasa) SEBELUM halaman tampil,
+         agar warna tidak berkedip saat dibuka. Harus tetap di <head>, sebelum CSS. -->
+    <script>
+      (function () {
+        var root = document.documentElement;
+        try {
+          if (localStorage.getItem("selected-theme") === "dark") root.classList.add("dark-theme");
+          var color = localStorage.getItem("selected-color");
+          if (color && color !== "navy") root.dataset.color = color;
+          if (localStorage.getItem("selected-lang") === "id") {
+            root.lang = "id";
+            root.classList.add("i18n-pending"); // disembunyikan sebentar sampai teks ID siap
+            setTimeout(function () { root.classList.remove("i18n-pending"); }, 2000); // pengaman
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- FAVICON -->
+    <link rel="icon" type="image/png" href="assets/img/logo.png" />
+
+    <!-- FONT (preconnect agar font mulai diunduh lebih awal) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap" />
+
+    <!-- ICONS -->
+    <link rel="preconnect" href="https://unicons.iconscout.com" />
+    <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.0/css/line.css" />
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <link rel="stylesheet" href="assets/css/components.css" />
+
+    <title>Rafyandi | Software &amp; Data Engineer</title>
+  </head>
+  <body>
+    <!-- PROGRES SCROLL (diatur oleh effects.js) -->
+    <div class="scroll-progress" aria-hidden="true"></div>
+    <!-- HEADER -->
+    <header class="header" id="header">
+      <nav class="nav container">
+        <a href="index.html" class="nav__logo">Rafyandi</a>
+
+        <div class="nav__menu" id="nav-menu">
+          <ul class="nav__list grid">
+            <li class="nav__item">
+              <a href="#home" class="nav__link active-link"> <i class="uil uil-estate nav__icon"></i> Home </a>
+            </li>
+            <li class="nav__item">
+              <a href="#about" class="nav__link"> <i class="uil uil-user nav__icon"></i> About </a>
+            </li>
+            <li class="nav__item">
+              <a href="#qualification" class="nav__link"> <i class="uil uil-diary nav__icon"></i> Qualification </a>
+            </li>
+            <li class="nav__item">
+              <a href="#skills" class="nav__link"><i class="uil uil-lightbulb-alt nav__icon"></i> Skill</a>
+            </li>
+            <li class="nav__item">
+              <a href="#projects" class="nav__link"><i class="uil uil-folder-open nav__icon"></i> Projects</a>
+            </li>
+            <li class="nav__item">
+              <a href="#contact" class="nav__link"><i class="uil uil-message nav__icon"></i> Contact Me</a>
+            </li>
+          </ul>
+          <button class="nav__close" id="nav-close" type="button" aria-label="Close menu"><i class="uil uil-times"></i></button>
+        </div>
+
+        <div class="nav__btns">
+          <!-- Pilih Tema Warna -->
+          <div class="color-picker">
+            <button class="color-picker__btn" id="color-button" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="color-menu" title="Change color theme"><i class="uil uil-palette"></i></button>
+            <div class="color-picker__menu" id="color-menu" role="menu">
+              <span class="color-picker__title">Color theme</span>
+              <div class="color-picker__grid">
+                <button type="button" class="color-picker__option" data-color="navy" role="menuitemradio" aria-checked="true"><span class="color-picker__swatch"></span><span class="color-picker__name">Navy</span></button>
+                <button type="button" class="color-picker__option" data-color="green" role="menuitemradio" aria-checked="false"><span class="color-picker__swatch"></span><span class="color-picker__name">Green</span></button>
+                <button type="button" class="color-picker__option" data-color="purple" role="menuitemradio" aria-checked="false"><span class="color-picker__swatch"></span><span class="color-picker__name">Purple</span></button>
+                <button type="button" class="color-picker__option" data-color="rose" role="menuitemradio" aria-checked="false"><span class="color-picker__swatch"></span><span class="color-picker__name">Rose</span></button>
+                <button type="button" class="color-picker__option" data-color="orange" role="menuitemradio" aria-checked="false"><span class="color-picker__swatch"></span><span class="color-picker__name">Orange</span></button>
+                <button type="button" class="color-picker__option" data-color="teal" role="menuitemradio" aria-checked="false"><span class="color-picker__swatch"></span><span class="color-picker__name">Teal</span></button>
+              </div>
+            </div>
+          </div>
+          <!-- Ganti Bahasa EN/ID -->
+          <button class="lang-btn" id="lang-button" type="button" aria-label="Change language" title="Change language"><i class="uil uil-globe"></i><span id="lang-label">EN</span></button>
+          <!-- Ganti Warna Dark/Light -->
+          <button class="change-theme" id="theme-button" type="button" aria-label="Toggle dark mode" title="Toggle dark mode" aria-pressed="false"><i class="uil uil-moon"></i></button>
+          <button class="nav__toggle" id="nav-toggle" type="button" aria-label="Open menu">
+            <i class="uil uil-apps"></i>
+          </button>
+        </div>
+      </nav>
+    </header>
+    <!-- MAIN -->
+    <main class="main">
+      <!-- HOME -->
+      <section class="home section" id="home">
+        <div class="parallax" aria-hidden="true">
+          <span class="parallax__shape parallax__shape--circle" data-parallax="0.35" data-depth="50"></span>
+          <span class="parallax__shape parallax__shape--dots" data-parallax="0.2" data-depth="35"></span>
+          <span class="parallax__shape parallax__shape--ring" data-parallax="-0.25" data-depth="-45"></span>
+          <span class="parallax__shape parallax__shape--square" data-parallax="0.5" data-depth="70"></span>
+
+          <i class="uil uil-database parallax__icon parallax__icon--1" data-parallax="0.3" data-depth="60"></i>
+          <i class="uil uil-chart-line parallax__icon parallax__icon--accent parallax__icon--2" data-parallax="0.15" data-depth="-40"></i>
+          <i class="uil uil-brackets-curly parallax__icon parallax__icon--3" data-parallax="-0.2" data-depth="80"></i>
+          <i class="uil uil-chart-pie parallax__icon parallax__icon--accent parallax__icon--4" data-parallax="0.4" data-depth="-55"></i>
+          <i class="uil uil-cloud parallax__icon parallax__icon--5" data-parallax="0.25" data-depth="45"></i>
+          <i class="uil uil-sitemap parallax__icon parallax__icon--accent parallax__icon--6" data-parallax="-0.15" data-depth="90"></i>
+        </div>
+        <div class="home__container container grid">
+          <div class="home__content grid">
+            <div class="home__social" data-parallax="0.1">
+              <a href="https://www.linkedin.com/in/rafyandi/" target="_blank" rel="noopener" aria-label="LinkedIn" class="home__social-icon"><i class="uil uil-linkedin-alt"></i></a>
+              <a href="https://www.instagram.com/rafyandi/" target="_blank" rel="noopener" aria-label="Instagram" class="home__social-icon"><i class="uil uil-instagram"></i></a>
+              <a href="https://x.com/__rafyandi" target="_blank" rel="noopener" aria-label="X (Twitter)" class="home__social-icon"><i class="uil uil-twitter-alt"></i></a>
+              <a href="https://www.facebook.com/rafyandi.17/" target="_blank" rel="noopener" aria-label="Facebook" class="home__social-icon"><i class="uil uil-facebook-f"></i></a>
+              <a href="https://www.youtube.com/channel/UCoTTp9yXG7A31gxXpqpeGhw" target="_blank" rel="noopener" aria-label="YouTube" class="home__social-icon"><i class="uil uil-youtube"></i></a>
+            </div>
+
+            <div class="home__img" data-parallax="0.15" data-depth="20">
+              <svg class="home__blob" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+                <mask id="mask0" mask-type="alpha">
+                  <path
+                    d="M55.4,-40.2C71,-24.6,82.4,-1.6,77.6,17.2C72.9,35.9,52.1,50.4,31.2,57.7C10.4,65,-10.5,65,-29.3,57.3C-48.1,49.6,-64.8,34.1,-68.6,16.1C-72.3,-1.9,-63,-22.4,-49.4,-37.6C-35.8,-52.7,-17.9,-62.6,1,-63.4C19.9,-64.1,39.7,-55.8,55.4,-40.2Z"
+                    transform="translate(100 100)"
+                  >
+                    <animate attributeName="d" dur="10s" repeatCount="indefinite" calcMode="spline"
+                      keyTimes="0;0.33;0.66;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1"
+                      values="M55.4,-40.2C71,-24.6,82.4,-1.6,77.6,17.2C72.9,35.9,52.1,50.4,31.2,57.7C10.4,65,-10.5,65,-29.3,57.3C-48.1,49.6,-64.8,34.1,-68.6,16.1C-72.3,-1.9,-63,-22.4,-49.4,-37.6C-35.8,-52.7,-17.9,-62.6,1,-63.4C19.9,-64.1,39.7,-55.8,55.4,-40.2Z;M48.8,-35.4C70.3,-24.4,91.5,-1.8,90.1,20.0C84.4,41.5,56.5,54.6,30.7,56.8C9.5,59.2,-9.5,58.8,-27.5,53.8C-46.8,48.2,-64.2,33.8,-68.4,16.1C-73.0,-1.9,-65.9,-23.4,-53.8,-41.0C-39.6,-58.3,-19.0,-66.4,1.0,-61.5C17.5,-56.3,33.0,-46.4,48.8,-35.4Z;M59.4,-43.1C74.2,-25.7,84.6,-1.6,79.3,17.6C74.0,36.4,51.4,49.8,29.2,54.0C9.2,57.6,-9.4,58.0,-28.3,55.4C-51.6,53.2,-75.1,39.5,-80.2,18.8C-80.6,-2.1,-62.6,-22.3,-43.6,-33.2C-30.1,-44.3,-15.9,-55.6,1.0,-61.8C20.9,-67.3,43.1,-60.6,59.4,-43.1Z;M55.4,-40.2C71,-24.6,82.4,-1.6,77.6,17.2C72.9,35.9,52.1,50.4,31.2,57.7C10.4,65,-10.5,65,-29.3,57.3C-48.1,49.6,-64.8,34.1,-68.6,16.1C-72.3,-1.9,-63,-22.4,-49.4,-37.6C-35.8,-52.7,-17.9,-62.6,1,-63.4C19.9,-64.1,39.7,-55.8,55.4,-40.2Z" />
+                  </path>
+                </mask>
+                <g mask="url(#mask0)">
+                  <path
+                    d="M55.4,-40.2C71,-24.6,82.4,-1.6,77.6,17.2C72.9,35.9,52.1,50.4,31.2,57.7C10.4,65,-10.5,65,-29.3,57.3C-48.1,49.6,-64.8,34.1,-68.6,16.1C-72.3,-1.9,-63,-22.4,-49.4,-37.6C-35.8,-52.7,-17.9,-62.6,1,-63.4C19.9,-64.1,39.7,-55.8,55.4,-40.2Z"
+                    transform="translate(100 100)"
+                  >
+                    <animate attributeName="d" dur="10s" repeatCount="indefinite" calcMode="spline"
+                      keyTimes="0;0.33;0.66;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1"
+                      values="M55.4,-40.2C71,-24.6,82.4,-1.6,77.6,17.2C72.9,35.9,52.1,50.4,31.2,57.7C10.4,65,-10.5,65,-29.3,57.3C-48.1,49.6,-64.8,34.1,-68.6,16.1C-72.3,-1.9,-63,-22.4,-49.4,-37.6C-35.8,-52.7,-17.9,-62.6,1,-63.4C19.9,-64.1,39.7,-55.8,55.4,-40.2Z;M48.8,-35.4C70.3,-24.4,91.5,-1.8,90.1,20.0C84.4,41.5,56.5,54.6,30.7,56.8C9.5,59.2,-9.5,58.8,-27.5,53.8C-46.8,48.2,-64.2,33.8,-68.4,16.1C-73.0,-1.9,-65.9,-23.4,-53.8,-41.0C-39.6,-58.3,-19.0,-66.4,1.0,-61.5C17.5,-56.3,33.0,-46.4,48.8,-35.4Z;M59.4,-43.1C74.2,-25.7,84.6,-1.6,79.3,17.6C74.0,36.4,51.4,49.8,29.2,54.0C9.2,57.6,-9.4,58.0,-28.3,55.4C-51.6,53.2,-75.1,39.5,-80.2,18.8C-80.6,-2.1,-62.6,-22.3,-43.6,-33.2C-30.1,-44.3,-15.9,-55.6,1.0,-61.8C20.9,-67.3,43.1,-60.6,59.4,-43.1Z;M55.4,-40.2C71,-24.6,82.4,-1.6,77.6,17.2C72.9,35.9,52.1,50.4,31.2,57.7C10.4,65,-10.5,65,-29.3,57.3C-48.1,49.6,-64.8,34.1,-68.6,16.1C-72.3,-1.9,-63,-22.4,-49.4,-37.6C-35.8,-52.7,-17.9,-62.6,1,-63.4C19.9,-64.1,39.7,-55.8,55.4,-40.2Z" />
+                  </path>
+                  <image class="home__blob-img" x="51" y="40" href="assets/img/rafyandi.png" loading = "lazy"/>
+                </g>
+              </svg>
+            </div>
+
+            <div class="home__data" data-parallax="-0.08" data-depth="-12">
+              <p class="home__description">Hello, my name is</p>
+              <h1 class="home__title">Rafyandi</h1>
+              <p class="home__subtitle">I'm <span class="auto-type"></span>from Indonesia</p>
+              <a href="#contact" class="button button--flex">
+                Contact Me
+                <i class="uil uil-message button__icon"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- ANGKA PENCAPAIAN (dihitung & dianimasikan oleh effects.js) -->
+        <div class="stats container">
+          <div class="stats__item">
+            <span class="stats__number"><span class="stats__value" data-stat="years" data-since="2022-02" data-to="4" data-no-i18n>0</span>+</span>
+            <span class="stats__label">Years of experience</span>
+          </div>
+          <div class="stats__item">
+            <span class="stats__number"><span class="stats__value" data-stat="projects" data-to="19" data-no-i18n>0</span></span>
+            <span class="stats__label">Projects</span>
+          </div>
+          <div class="stats__item">
+            <span class="stats__number"><span class="stats__value" data-stat="clients" data-to="9" data-no-i18n>0</span></span>
+            <span class="stats__label">Clients</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- PITA TOOLS BERJALAN (tambah/hapus tools cukup di daftar ini) -->
+      <div class="tools" role="region" aria-label="Tools I use">
+        <ul class="tools__track">
+            <li class="tools__item">Power BI</li>
+            <li class="tools__item">Tableau</li>
+            <li class="tools__item">Pentaho</li>
+            <li class="tools__item">Talend</li>
+            <li class="tools__item">SSIS</li>
+            <li class="tools__item">SSAS</li>
+            <li class="tools__item">PostgreSQL</li>
+            <li class="tools__item">SQL Server</li>
+            <li class="tools__item">Oracle</li>
+            <li class="tools__item">Rundeck</li>
+        </ul>
+        <ul class="tools__track tools__track--reverse">
+            <li class="tools__item">Ellipse EAM</li>
+            <li class="tools__item">Jasper iReport</li>
+            <li class="tools__item">Stimulsoft</li>
+            <li class="tools__item">FastReport</li>
+            <li class="tools__item">.NET</li>
+            <li class="tools__item">Java</li>
+            <li class="tools__item">Flutter</li>
+            <li class="tools__item">Groovy Script</li>
+            <li class="tools__item">Figma</li>
+            <li class="tools__item">Adobe Illustrator</li>
+        </ul>
+      </div>
+
+      <!-- ABOUT -->
+      <section class="about section" id="about">
+        <h2 class="section__title">About Me</h2>
+        <span class="section__subtitle">A little bit about me</span>
+        <div class="about__container container grid">
+          <div class="about__data">
+            <!-- Foto + lencana melayang -->
+            <div class="about__photo">
+              <img src="assets/img/about.jpg" alt="Rafyandi" class="about__img" loading="lazy" decoding="async" />
+              <span class="about__badge about__badge--role">Data Engineer</span>
+              <span class="about__badge about__badge--status"><span class="about__badge-dot" aria-hidden="true"></span>Open to work</span>
+            </div>
+          </div>
+
+          <div class="about__info">
+            <!-- Kata kunci diberi <strong>. Versi Indonesia ada di i18n.js (I18N_HTML_ID.about) -->
+            <p class="about__description" data-i18n-html="about">
+              I am a <strong>Software Engineer</strong> and <strong>Data Engineer</strong> with <strong>over 4 years</strong> of experience in software development and <strong>Business Intelligence</strong>.
+              My expertise includes building <strong>data warehouses</strong>, developing <strong>ETL processes</strong> using Pentaho, SSIS, and Talend,
+              and processing data with <strong>SQL</strong> for analysis and reporting purposes.
+              Furthermore, I have experience in developing applications using .NET, Java, and Flutter, as well as implementing and integrating <strong>ERP/EAM systems</strong>—specifically Ellipse.
+              I am also proficient in using <strong>Power BI</strong> and <strong>Tableau</strong> for dashboard development and data visualization.
+            </p>
+            <h4 class="about__info-title">Information</h4>
+            <ul class="about__list">
+              <li class="about__row">
+                <span class="about__row-label"><i class="uil uil-user-circle"></i> Name</span>
+                <span class="about__row-value">Rafyandi</span>
+              </li>
+              <li class="about__row">
+                <span class="about__row-label"><i class="uil uil-map-marker-alt"></i> Location</span>
+                <span class="about__row-value">Jakarta Timur, Indonesia</span>
+              </li>
+              <li class="about__row">
+                <span class="about__row-label"><i class="uil uil-phone"></i> Phone</span>
+                <a href="tel:+6281283842231" class="about__row-value">(+62) 812-8384-2231</a>
+              </li>
+              <li class="about__row">
+                <span class="about__row-label"><i class="uil uil-envelope-alt"></i> Email</span>
+                <a href="mailto:rafyandi.17@gmail.com" class="about__row-value">rafyandi.17@gmail.com</a>
+              </li>
+            </ul>
+            <div class="about__buttons">
+              <a download href="assets/pdf/Resume Rafyandi (Indonesia).pdf" data-resume-id="assets/pdf/Resume Rafyandi (Indonesia).pdf" data-resume-en="assets/pdf/Resume Rafyandi (English).pdf" class="button button--flex--download"> Download Resume <i class="uil uil-import button__icon"></i> </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- QUALIFICATION (timeline zigzag + pin scroll, logika di qualification.js) -->
+      <section class="qualification section" id="qualification">
+        <div class="qual-pin" id="qual-pin">
+          <div class="qual-sticky">
+            <h2 class="section__title">Qualification</h2>
+            <span class="section__subtitle">My education and experience.</span>
+
+            <div class="qual-legend container">
+              <span class="qual-legend__item qual-legend__item--work"><i class="uil uil-bag"></i> Work Experience</span>
+              <span class="qual-legend__item qual-legend__item--edu"><i class="uil uil-graduation-cap"></i> Education</span>
+            </div>
+
+            <div class="qual-viewport container" id="qual-viewport">
+              <div class="qual-track" id="qual-track">
+              <span class="qual-line" aria-hidden="true"><span class="qual-line__fill" id="qual-line-fill"></span></span>
+              <ol class="qual-timeline">
+              <li class="qual-item qual-item--left qual-item--work">
+                <span class="qual-item__dot" aria-hidden="true"><i class="uil uil-bag"></i></span>
+                <div class="qual-card">
+                  <div class="qual-card__head">
+                    <span class="qual-card__type"><i class="uil uil-bag"></i> Work Experience</span>
+                    <span class="qual-card__now">Present</span>
+                  </div>
+                  <h4 class="qualification__area">PT. EMS Paramitra</h4>
+                  <span class="qualification__subtitle">Software Engineer</span>
+                  <div class="qualification__box">
+                    <span class="qualification__edu"><i class="uil uil-map-marker-alt qualification__icon"></i> Jakarta Timur - DKI Jakarta</span>
+                    <span class="qualification__edu"><i class="uil uil-calendar-alt qualification__icon"></i> February 2022 - Present</span>
+                  </div>
+                </div>
+              </li>
+              <li class="qual-item qual-item--right qual-item--edu">
+                <span class="qual-item__dot" aria-hidden="true"><i class="uil uil-graduation-cap"></i></span>
+                <div class="qual-card">
+                  <div class="qual-card__head">
+                    <span class="qual-card__type"><i class="uil uil-graduation-cap"></i> Education</span>
+                  </div>
+                  <h4 class="qualification__area">Universitas Gunadarma</h4>
+                  <span class="qualification__subtitle">Informatics Engineering</span>
+                  <div class="qualification__box">
+                    <span class="qualification__edu"><i class="uil uil-map-marker-alt qualification__icon"></i> Depok - Jawa Barat</span>
+                    <span class="qualification__edu"><i class="uil uil-calendar-alt qualification__icon"></i> September 2017 - September 2021</span>
+                  </div>
+                </div>
+              </li>
+              <li class="qual-item qual-item--left qual-item--work">
+                <span class="qual-item__dot" aria-hidden="true"><i class="uil uil-bag"></i></span>
+                <div class="qual-card">
+                  <div class="qual-card__head">
+                    <span class="qual-card__type"><i class="uil uil-bag"></i> Work Experience</span>
+                  </div>
+                  <h4 class="qualification__area">CV. Plankton Computer</h4>
+                  <span class="qualification__subtitle">Graphic Designer</span>
+                  <div class="qualification__box">
+                    <span class="qualification__edu"><i class="uil uil-map-marker-alt qualification__icon"></i> Bekasi - Jawa Barat</span>
+                    <span class="qualification__edu"><i class="uil uil-calendar-alt qualification__icon"></i> September 2015 - December 2015</span>
+                  </div>
+                </div>
+              </li>
+              <li class="qual-item qual-item--right qual-item--edu">
+                <span class="qual-item__dot" aria-hidden="true"><i class="uil uil-graduation-cap"></i></span>
+                <div class="qual-card">
+                  <div class="qual-card__head">
+                    <span class="qual-card__type"><i class="uil uil-graduation-cap"></i> Education</span>
+                  </div>
+                  <h4 class="qualification__area">Sekolah Menengah Kejuruan Negeri 7 Jakarta</h4>
+                  <span class="qualification__subtitle">Multimedia</span>
+                  <div class="qualification__box">
+                    <span class="qualification__edu"><i class="uil uil-map-marker-alt qualification__icon"></i> Jakarta Timur - DKI Jakarta</span>
+                    <span class="qualification__edu"><i class="uil uil-calendar-alt qualification__icon"></i> June 2014 - May 2017</span>
+                  </div>
+                </div>
+              </li>
+              </ol>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SKILL -->
+      <section class="skills section" id="skills">
+        <h2 class="section__title">Skills</h2>
+        <span class="section__subtitle">My skills.</span>
+        <div class="skills__container container grid">
+          <div>
+            <!-- SKILLS 1 -->
+            <div class="skills__content skills__open">
+              <div class="skills__header">
+                <i class="uil uil-database skills__icon"></i>
+                <div>
+                  <h3 class="skills__title">ETL and Data Pipeline</h3>
+                  <span class="skills__subtitle">Some of the tools that I use</span>
+                </div>
+                <i class="uil uil-angle-down skills__arrow"></i>
+              </div>
+              <div class="skills__box grid">
+                <div class="skills__group">
+                  <div class="skills__data">
+                    <i class="uil uil-check-circle skills__badge"></i>
+                    <div>
+                      <h3 class="skills__name">Talend</h3>
+                      <span class="skills__level">Intermediate</span>
+                    </div>
+                  </div>
+                  <div class="skills__data">
+                    <i class="uil uil-check-circle skills__badge"></i>
+                    <div>
+                      <h3 class="skills__name">Pentaho Data Integration</h3>
+                      <span class="skills__level">Intermediate</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="skills__group">
+                  <div class="skills__data">
+                    <i class="uil uil-check-circle skills__badge"></i>
+                    <div>
+                      <h3 class="skills__name">SQL Server Integration Services (SSIS)</h3>
+                      <span class="skills__level">Intermediate</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- SKILLS 2 -->
+            <div class="skills__content skills__close">
+              <div class="skills__header">
+                <i class="uil uil-file-graph skills__icon"></i>
+                <div>
+                  <h3 class="skills__title">Business Intelligence and Reporting</h3>
+                  <span class="skills__subtitle">Some of the BI and reporting software that I use</span>
+                </div>
+                <i class="uil uil-angle-down skills__arrow"></i>
+              </div>
+              <div class="skills__box grid">
+                <div class="skills__group">
+                  <div class="skills__data">
+                    <i class="uil uil-check-circle skills__badge"></i>
+                    <div>
+                      <h3 class="skills__name">Microsoft Power BI</h3>
+                      <span class="skills__level">Advanced</span>
+                    </div>
+                  </div>
+                  <div class="skills__data">
+                    <i class="uil uil-check-circle skills__badge"></i>
+                    <div>
+                      <h3 class="skills__name">Jasper iReport</h3>
+                      <span class="skills__level">Advanced</span>
+                    </div>
+                  </div>
+                  <div class="skills__data">
+                    <i class="uil uil-check-circle skills__badge"></i>
+                    <div>
+                      <h3 class="skills__name">Stimulsoft</h3>
+                      <span class="skills__level">Intermediate</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="skills__group">
+                  <div class="skills__data">
+                    <i class="uil uil-check-circle skills__badge"></i>
+                    <div>
+                      <h3 class="skills__name">Tableau</h3>
+                      <span class="skills__level">Intermediate</span>
+                    </div>
+                  </div>
+                  <div class="skills__data">
+                    <i class="uil uil-check-circle skills__badge"></i>
+                    <div>
+                      <h3 class="skills__name">FastReport</h3>
+                      <span class="skills__level">Intermediate</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- SKILLS 3 -->
+            <div class="skills__content skills__close">
+              <div class="skills__header">
+                <i class="uil uil-brackets-curly skills__icon"></i>
+                <div>
+                  <h3 class="skills__title">Software Engineer</h3>
+                  <span class="skills__subtitle">Some programming languages that I have mastered</span>
+                </div>
+                <i class="uil uil-angle-down skills__arrow"></i>
+              </div>
+              <div class="skills__box grid">
+                <div class="skills__group">
+                  <div class="skills__data">
+                    <i class="uil uil-check-circle skills__badge"></i>
+                    <div>
+                      <h3 class="skills__name">SQL Query</h3>
+                      <span class="skills__level">Advanced</span>
+                    </div>
+                  </div>
+                  <div class="skills__data">
+                    <i class="uil uil-check-circle skills__badge"></i>
+                    <div>
+                      <h3 class="skills__name">Java Programming</h3>
+                      <span class="skills__level">Intermediate</span>
+                    </div>
+                  </div>
+                  <div class="skills__data">
+                    <i class="uil uil-check-circle skills__badge"></i>
+                    <div>
+                      <h3 class="skills__name">Flutter</h3>
+                      <span class="skills__level">Basic</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="skills__group">
+                  <div class="skills__data">
+                    <i class="uil uil-check-circle skills__badge"></i>
+                    <div>
+                      <h3 class="skills__name">.NET Programming</h3>
+                      <span class="skills__level">Intermediate</span>
+                    </div>
+                  </div>
+                  <div class="skills__data">
+                    <i class="uil uil-check-circle skills__badge"></i>
+                    <div>
+                      <h3 class="skills__name">Groovy Script</h3>
+                      <span class="skills__level">Intermediate</span>
+                    </div>
+                  </div>
+                  <div class="skills__data">
+                    <i class="uil uil-check-circle skills__badge"></i>
+                    <div>
+                      <h3 class="skills__name">XML</h3>
+                      <span class="skills__level">Basic</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- SKILLS 4 -->
+            <div class="skills__content skills__close">
+              <div class="skills__header">
+                <i class="uil uil-illustration skills__icon"></i>
+                <div>
+                  <h3 class="skills__title">UI/UX Designer</h3>
+                  <span class="skills__subtitle">UI/UX software that I use</span>
+                </div>
+                <i class="uil uil-angle-down skills__arrow"></i>
+              </div>
+              <div class="skills__box grid">
+                <div class="skills__group">
+                  <div class="skills__data">
+                    <i class="uil uil-check-circle skills__badge"></i>
+                    <div>
+                      <h3 class="skills__name">Figma</h3>
+                      <span class="skills__level">Intermediate</span>
+                    </div>
+                  </div>
+                  <div class="skills__data">
+                    <i class="uil uil-check-circle skills__badge"></i>
+                    <div>
+                      <h3 class="skills__name">Adobe Illustrator</h3>
+                      <span class="skills__level">Intermediate</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="skills__group">
+                  <div class="skills__data">
+                    <i class="uil uil-check-circle skills__badge"></i>
+                    <div>
+                      <h3 class="skills__name">Adobe Photoshop</h3>
+                      <span class="skills__level">Intermediate</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROJECTS -->
+      <section class="projects section" id="projects">
+        <h2 class="section__title">Projects</h2>
+        <span class="section__subtitle">Projects I have worked on as a Software Engineer at PT. EMS Paramitra.</span>
+
+        <div class="projects__container container">
+          <!-- FILTER -->
+          <div class="projects__toolbar">
+            <div class="projects__search">
+              <i class="uil uil-search"></i>
+              <input type="search" id="project-search" class="projects__search-input" placeholder="Search project, client, or tools" aria-label="Search projects" autocomplete="off" />
+            </div>
+          </div>
+          <div class="projects__panel">
+            <ul class="projects__list" id="project-list"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT ME -->
+      <section class="contact section" id="contact">
+        <h2 class="section__title">Contact Me</h2>
+        <span class="section__subtitle">You can contact me with.</span>
+
+        <div class="contact__container container">
+          <div class="contact__panel">
+            <!-- KIRI: panel ajakan + kontak (salin / buka langsung) -->
+            <div class="contact__cta">
+              <span class="contact__open"><span class="contact__open-dot"></span>Open to work</span>
+              <h3 class="contact__cta-title">Let's build something with data together</h3>
+              <p class="contact__cta-note"><i class="uil uil-clock"></i> Usually replies within 24 hours</p>
+
+              <ul class="contact__list">
+              <li class="contact__row">
+                <span class="contact__row-icon"><i class="uil uil-envelope-alt"></i></span>
+                <div class="contact__row-text">
+                  <span class="contact__row-label">Email</span>
+                  <span class="contact__row-value" data-no-i18n>rafyandi.17@gmail.com</span>
+                </div>
+                <div class="contact__row-actions">
+                  <button type="button" class="contact__icon-btn" data-copy="rafyandi.17@gmail.com" data-copied="Email copied" aria-label="Copy Email" title="Copy"><i class="uil uil-copy"></i></button>
+                  <a class="contact__icon-btn contact__icon-btn--open" href="mailto:rafyandi.17@gmail.com" target="_blank" rel="noopener" aria-label="Open Email" title="Open"><i class="uil uil-arrow-up-right"></i></a>
+                </div>
+              </li>
+              <li class="contact__row">
+                <span class="contact__row-icon"><i class="uil uil-whatsapp"></i></span>
+                <div class="contact__row-text">
+                  <span class="contact__row-label">WhatsApp</span>
+                  <span class="contact__row-value" data-no-i18n>+62 812-8384-2231</span>
+                </div>
+                <div class="contact__row-actions">
+                  <button type="button" class="contact__icon-btn" data-copy="+6281283842231" data-copied="WhatsApp number copied" aria-label="Copy WhatsApp" title="Copy"><i class="uil uil-copy"></i></button>
+                  <a class="contact__icon-btn contact__icon-btn--open" href="https://api.whatsapp.com/send?phone=6281283842231&amp;text=Hello%2C%20Saya%20ingin%20berkenalan%20denganmu!" target="_blank" rel="noopener" aria-label="Open WhatsApp" title="Open"><i class="uil uil-arrow-up-right"></i></a>
+                </div>
+              </li>
+              <li class="contact__row">
+                <span class="contact__row-icon"><i class="uil uil-facebook-messenger-alt"></i></span>
+                <div class="contact__row-text">
+                  <span class="contact__row-label">Messenger</span>
+                  <span class="contact__row-value" data-no-i18n>Rafyandi</span>
+                </div>
+                <div class="contact__row-actions">
+                  <a class="contact__icon-btn contact__icon-btn--open" href="https://m.me/rafyandi.17" target="_blank" rel="noopener" aria-label="Open Messenger" title="Open"><i class="uil uil-arrow-up-right"></i></a>
+                </div>
+              </li>
+              <li class="contact__row">
+                <span class="contact__row-icon"><i class="uil uil-linkedin-alt"></i></span>
+                <div class="contact__row-text">
+                  <span class="contact__row-label">LinkedIn</span>
+                  <span class="contact__row-value" data-no-i18n>linkedin.com/in/rafyandi</span>
+                </div>
+                <div class="contact__row-actions">
+                  <button type="button" class="contact__icon-btn" data-copy="https://www.linkedin.com/in/rafyandi/" data-copied="LinkedIn link copied" aria-label="Copy LinkedIn" title="Copy"><i class="uil uil-copy"></i></button>
+                  <a class="contact__icon-btn contact__icon-btn--open" href="https://www.linkedin.com/in/rafyandi/" target="_blank" rel="noopener" aria-label="Open LinkedIn" title="Open"><i class="uil uil-arrow-up-right"></i></a>
+                </div>
+              </li>
+              </ul>
+
+              <p class="contact__location"><i class="uil uil-map-marker-alt"></i> Jakarta Timur, Indonesia</p>
+              <p class="contact__toast" id="contact-toast" role="status" aria-live="polite" data-no-i18n><i class="uil uil-check-circle"></i> <span></span></p>
+            </div>
+
+            <!-- KANAN: formulir -->
+            <div class="contact__content">
+              <h3 class="contact__title">Write your message to me</h3>
+              <form class="contact__form" id="contact-form" novalidate>
+              <div class="contact__form-row">
+              <div class="contact__form-div">
+                <label for="contact-name" class="contact__form-tag">Name</label>
+                <input type="text" id="contact-name" name="name" placeholder="Insert your name" class="contact__form-input" autocomplete="name" required />
+              </div>
+              <div class="contact__form-div">
+                <label for="contact-email" class="contact__form-tag">Email</label>
+                <input type="email" id="contact-email" name="email" placeholder="Insert your email address" class="contact__form-input" autocomplete="email" required />
+              </div>
+                </div>
+              <div class="contact__form-div contact__form-area">
+                <label for="contact-message" class="contact__form-tag">Message</label>
+                <textarea id="contact-message" name="message" cols="30" rows="10" placeholder="Insert your message" class="contact__form-input" required></textarea>
+              </div>
+              <!-- Anti-spam (honeypot): disembunyikan, hanya bot yang mengisi -->
+              <input type="text" name="_gotcha" class="contact__honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" />
+              <div class="contact__send">
+                <p class="contact__status" id="contact-status" role="status" aria-live="polite"></p>
+                <button type="submit" class="button button--flex" id="contact-submit">Send <i class="uil uil-message send__icon"></i></button>
+              </div>
+            </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <!-- FOOTER -->
+    <footer class="footer">
+      <!-- Tepi atas bergelombang -->
+      <svg class="footer__wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+        <path class="footer__wave-back" d="M0 70 C 240 10, 420 10, 720 55 S 1200 110, 1440 40 V122 H0 Z" />
+        <path class="footer__wave-front" d="M0 90 C 260 40, 480 40, 720 75 S 1180 125, 1440 70 V122 H0 Z" />
+      </svg>
+
+      <div class="footer__inner">
+        <div class="footer__container container">
+          <div class="footer__top">
+            <div class="footer__brand">
+              <p class="footer__title">Rafyandi</p>
+              <p class="footer__description">Just make it simple.</p>
+            </div>
+            <div class="footer__social">
+            <a href="https://www.linkedin.com/in/rafyandi/" target="_blank" rel="noopener" aria-label="LinkedIn" class="footer__social-link"><i class="uil uil-linkedin-alt"></i></a>
+            <a href="https://www.instagram.com/rafyandi/" target="_blank" rel="noopener" aria-label="Instagram" class="footer__social-link"><i class="uil uil-instagram"></i></a>
+            <a href="https://x.com/__rafyandi" target="_blank" rel="noopener" aria-label="X (Twitter)" class="footer__social-link"><i class="uil uil-twitter-alt"></i></a>
+            <a href="https://www.facebook.com/rafyandi.17/" target="_blank" rel="noopener" aria-label="Facebook" class="footer__social-link"><i class="uil uil-facebook-f"></i></a>
+            <a href="https://www.youtube.com/channel/UCoTTp9yXG7A31gxXpqpeGhw" target="_blank" rel="noopener" aria-label="YouTube" class="footer__social-link"><i class="uil uil-youtube"></i></a>
+            </div>
+          </div>
+
+          <div class="footer__bottom">
+            <p class="footer__copy">&#169; <span class="footer__year" data-no-i18n>2022</span> made with <button class="footer__love" id="love-button" type="button" aria-pressed="false" aria-label="Love" title="Love"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.6-9.2C1 8.2 2.7 4.6 6.1 4.1c2.2-.3 4.2.8 5.9 3 1.7-2.2 3.7-3.3 5.9-3 3.4.5 5.1 4.1 3.7 7.2-2.1 4.6-9.6 9.2-9.6 9.2z" /></svg></button> by Rafyandi. All rights reserved.</p>
+            <p class="footer__local"><i class="uil uil-map-marker-alt"></i> Jakarta, Indonesia · <span id="footer-time" data-no-i18n>--:--</span> WIB</p>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <!-- SCROLL -->
+    <a href="#home" class="scrollup" id="scroll-up" aria-label="Back to top" title="Back to top">
+      <i class="uil uil-angle-up scrollup__icon"></i>
+      <svg class="scrollup__ring" viewBox="0 0 44 44" aria-hidden="true"><rect x="1.5" y="1.5" width="41" height="41" rx="10.5" pathLength="100" stroke-dasharray="0 100" /></svg>
+    </a>
+
+    <!-- START JAVASCRIPT -->
+    <!-- VENDOR -->
+    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+    <script src="assets/js/scrollreveal.min.js"></script>
+    <!-- APP -->
+    <script src="assets/js/i18n.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/color-theme.js"></script>
+    <script src="assets/js/language.js"></script>
+    <script src="assets/js/projects.js"></script>
+    <script src="assets/js/qualification.js"></script>
+    <script src="assets/js/parallax.js"></script>
+    <script src="assets/js/contact.js"></script>
+    <script src="assets/js/contact-copy.js"></script>
+    <script src="assets/js/effects.js"></script>
+    <!-- END JAVASCRIPT -->
+  </body>
+</html>

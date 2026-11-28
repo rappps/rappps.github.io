@@ -1,0 +1,2302 @@
+/* ==========================================================
+   COMPONENTS
+   Komponen tambahan di atas style.css:
+   1. Language button (EN/ID)
+   2. Projects section
+   3. Love button (footer)
+   4. Header shrink   5. Scrollbar projects   6. Scroll-up button
+   7. Parallax Home   8. About layout          9. Contact form
+   10. Tema warna  11. Efek tampilan
+   Ikon memakai Unicons & Boxicons dari CDN (lihat <head> index.html)
+   ========================================================== */
+
+/* ---------- 1. LANGUAGE BUTTON ---------- */
+.lang-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-family: var(--body-font);
+  font-size: var(--small-font-size);
+  font-weight: var(--font-medium);
+  color: var(--title-color);
+  background: none;
+  border: 1px solid var(--first-color);
+  border-radius: 2rem;
+  padding: 0.2rem 0.65rem;
+  margin-right: var(--mb-1);
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.lang-btn:hover {
+  color: var(--first-color-lighter);
+  background-color: var(--first-color);
+}
+
+.lang-btn .uil {
+  font-size: 1.1rem;
+}
+
+/* ---------- 2. PROJECTS (compact list + detail panel) ---------- */
+/* Mobile/tablet : list ber-scroll internal, detail terbuka sebagai accordion
+   Desktop       : list di kiri, detail project aktif di panel kanan */
+.projects__toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: var(--mb-1);
+}
+
+.projects__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: var(--small-font-size);
+  font-weight: var(--font-medium);
+  color: var(--title-color);
+  white-space: nowrap;
+}
+
+.projects__label .uil {
+  font-size: 1.1rem;
+  color: var(--first-color);
+}
+
+.projects__select {
+  flex: 1;
+  max-width: 22rem;
+  font-family: var(--body-font);
+  font-size: var(--small-font-size);
+  font-weight: var(--font-medium);
+  color: var(--title-color);
+  background-color: var(--container-color);
+  border: 1px solid var(--first-color);
+  border-radius: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  cursor: pointer;
+  outline: none;
+}
+
+.projects__select:focus {
+  box-shadow: 0 0 0 2px var(--input-color);
+}
+
+.projects__panel {
+  position: relative;
+}
+
+.projects__list {
+  max-height: 30rem;
+  overflow-y: auto;
+  background-color: var(--container-color);
+  border-radius: 1rem;
+  padding: 0.5rem;
+}
+
+.project__item[hidden] {
+  display: none;
+}
+
+.project__item + .project__item {
+  border-top: 1px solid var(--input-color);
+}
+
+.project__head {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  background: none;
+  border: none;
+  border-radius: 0.6rem;
+  font-family: var(--body-font);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.project__head:hover {
+  background-color: var(--input-color);
+}
+
+.project__head-text {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 0.15rem;
+}
+
+.project__name {
+  font-size: var(--normal-font-size);
+  font-weight: var(--font-medium);
+  color: var(--title-color);
+  line-height: 1.3;
+}
+
+.project__sub {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.4rem;
+  font-size: var(--smaller-font-size);
+  color: var(--text-color-light);
+}
+
+.project__dot {
+  color: var(--first-color);
+}
+
+.project__arrow {
+  font-size: 1.25rem;
+  color: var(--first-color);
+  transition: transform 0.3s;
+}
+
+.project__item.is-active .project__head {
+  background-color: var(--input-color);
+}
+
+.project__item.is-active .project__name {
+  color: var(--first-color);
+}
+
+/* Detail (accordion di mobile) */
+.project__body {
+  display: none;
+  padding: 0.25rem 0.75rem 1rem;
+}
+
+.project__item.is-active .project__body {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.project__item.is-active .project__arrow {
+  transform: rotate(90deg);
+}
+
+/* Di mobile judul & client sudah tampil di header baris */
+.project__body .project__client,
+.project__body .project__title {
+  display: none;
+}
+
+.project__client {
+  font-size: var(--smaller-font-size);
+  font-weight: var(--font-medium);
+  color: var(--first-color);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.project__title {
+  font-size: var(--h3-font-size);
+  font-weight: var(--font-medium);
+  line-height: 1.3;
+}
+
+.project__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  font-size: var(--small-font-size);
+  color: var(--first-color-second);
+}
+
+.project__desc {
+  font-size: var(--small-font-size);
+  color: var(--text-color-light);
+  text-align: justify;
+}
+
+.project__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.project__tag {
+  font-size: var(--smaller-font-size);
+  padding: 0.2rem 0.6rem;
+  border-radius: 0.5rem;
+  background: var(--input-color);
+  color: var(--first-color-second);
+  font-weight: var(--font-medium);
+}
+
+.project__resp-title {
+  font-size: var(--small-font-size);
+  font-weight: var(--font-medium);
+  color: var(--first-color);
+}
+
+.project__resp {
+  padding-left: 1.25rem;
+  list-style: decimal;
+  display: grid;
+  gap: 0.4rem;
+  font-size: var(--small-font-size);
+  color: var(--text-color);
+}
+
+/* Gambar project dinamis:
+   1 gambar = full width, 2 gambar = 2 kolom sama besar, dst.
+   (gambar yang gagal dimuat display:none, jadi tidak ikut dihitung kolom) */
+.project__gallery {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: 0.25rem;
+}
+
+/* Grid 6 kolom, lebar tiap gambar (--span) dihitung di main.js (layoutGallery)
+   1-3 gambar = 1 baris, 4 = 2+2, 5 = 3+2, 6 = 3+3, 7 = 3+2+2, dst. */
+.project__img,
+.project__img-empty {
+  grid-column: span var(--span, 6);
+}
+
+@media screen and (max-width: 767px) {
+  .project__gallery {
+    gap: 0.5rem;
+  }
+}
+
+.project__img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  padding: 0.25rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--scroll-thumb-color);
+  background-color: var(--body-color);
+  cursor: zoom-in;
+  transition: transform 0.3s;
+}
+
+.project__img:hover {
+  transform: scale(1.02);
+}
+
+.project__img.is-missing {
+  display: none;
+}
+
+/* Placeholder: tampil jika tidak ada gambar yang berhasil dimuat */
+.project__img-empty {
+  display: none;
+  aspect-ratio: 16 / 9;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border: 2px dashed var(--scroll-thumb-color);
+  border-radius: 0.75rem;
+  font-size: var(--small-font-size);
+  color: var(--text-color-light);
+}
+
+.project__img-empty .uil {
+  font-size: 1.5rem;
+}
+
+.project__gallery.is-empty .project__img-empty {
+  display: flex;
+}
+
+/* Lightbox (perbesar gambar) */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background-color: rgba(0, 0, 0, 0.8);
+  cursor: zoom-out;
+}
+
+.lightbox.show {
+  display: flex;
+}
+
+.lightbox__img {
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 0.75rem;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+.lightbox__close {
+  position: absolute;
+  top: 1rem;
+  right: 1.25rem;
+  font-size: 2rem;
+  color: #fff;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.projects__error {
+  padding: 1rem;
+  font-size: var(--small-font-size);
+  color: var(--text-color-light);
+}
+
+/* ---------- 3. LOVE BUTTON ---------- */
+/* Ikon hati SVG: garis saat normal, terisi penuh saat di-like */
+.footer__love {
+  display: inline-flex;
+  vertical-align: -0.15em;
+  padding: 0;
+  background: none;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  transition: transform 0.2s, color 0.2s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.footer__love svg {
+  width: 1.15em;
+  height: 1.15em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  transition: fill 0.2s;
+}
+
+.footer__love:hover {
+  transform: scale(1.2);
+}
+
+.footer__love:active {
+  transform: scale(0.9);
+}
+
+.footer__love.liked {
+  color: var(--first-color);
+  animation: love-pop 0.35s ease;
+}
+
+.footer__love.liked svg {
+  fill: currentColor;
+}
+
+@keyframes love-pop {
+  0%   { transform: scale(0.6); }
+  60%  { transform: scale(1.35); }
+  100% { transform: scale(1); }
+}
+
+/* Tombol ikon di navbar (<button>) tampil sama seperti ikon sebelumnya.
+   (display tidak diatur di sini agar aturan sembunyi/tampil di style.css tetap berlaku) */
+.change-theme,
+.nav__toggle,
+.nav__close {
+  padding: 0;
+  background: none;
+  border: none;
+  font-family: inherit;
+  line-height: 1;
+}
+
+/* Teks bahasa ID disembunyikan sesaat sampai terjemahan siap (lihat <head>) */
+html.i18n-pending body {
+  opacity: 0;
+}
+
+/* ---------- 4. HEADER SHRINK (tablet & desktop) ---------- */
+/* Di posisi paling atas navbar lebih tinggi + logo lebih besar.
+   Saat scroll (class .scroll-header dari main.js) navbar mengecil dengan halus.
+   Mobile tidak terpengaruh karena navbar ada di bawah layar. */
+@media screen and (min-width: 767px) {
+  :root {
+    --nav-h: 4.5rem;      /* tinggi navbar saat scroll (compact) */
+    --nav-h-top: 6rem;    /* tinggi navbar saat di paling atas */
+  }
+
+  /* Klik menu: judul section berhenti di bawah navbar, tidak tertutup */
+  html {
+    scroll-padding-top: calc(var(--nav-h) - 2.5rem);
+  }
+
+  .header {
+    background-color: transparent;
+    transition: background-color 0.4s ease;
+  }
+
+  /* Tanpa garis/bayangan saat mengecil agar terlihat clean
+     (bayangan tetap ada di mobile sebagai pemisah navbar bawah) */
+  .header.scroll-header {
+    background-color: var(--body-color);
+    box-shadow: none;
+  }
+
+  .nav {
+    height: var(--nav-h);
+    transition: height 0.4s ease;
+  }
+
+  .header:not(.scroll-header) .nav {
+    height: var(--nav-h-top);
+  }
+
+  .nav__logo {
+    display: inline-block;
+    transform-origin: left center;
+    transition: transform 0.4s ease;
+  }
+
+  .header:not(.scroll-header) .nav__logo {
+    transform: scale(1.2);
+  }
+
+  /* Konten Home tidak tertutup navbar yang lebih tinggi */
+  .section.home {
+    padding-top: calc(var(--nav-h-top) + 1rem);
+  }
+}
+
+@media screen and (min-width: 1440px) {
+  :root {
+    --nav-h: 5rem;
+    --nav-h-top: 6.5rem;
+  }
+}
+
+@media screen and (min-width: 2560px) {
+  :root {
+    --nav-h: 8rem;
+    --nav-h-top: 10rem;
+  }
+}
+
+/* ---------- 5. SCROLLBAR PROJECTS ---------- */
+/* Scrollbar list & panel detail mengikuti warna tema (light/dark otomatis) */
+/* Firefox (tidak mendukung ::-webkit-scrollbar) */
+@supports not selector(::-webkit-scrollbar) {
+  .projects__list,
+  .project__body {
+    scrollbar-width: thin;
+    scrollbar-color: var(--first-color) var(--input-color);
+  }
+}
+
+/* Chrome, Edge, Safari */
+
+.projects__list::-webkit-scrollbar,
+.project__body::-webkit-scrollbar {
+  width: 0.5rem;
+  background-color: transparent;
+}
+
+.projects__list::-webkit-scrollbar-track,
+.project__body::-webkit-scrollbar-track {
+  background-color: var(--input-color);
+  border-radius: 1rem;
+  margin: 0.75rem 0;
+}
+
+.projects__list::-webkit-scrollbar-thumb,
+.project__body::-webkit-scrollbar-thumb {
+  background-color: var(--first-color);
+  border-radius: 1rem;
+}
+
+.projects__list::-webkit-scrollbar-thumb:hover,
+.project__body::-webkit-scrollbar-thumb:hover {
+  background-color: var(--first-color-second);
+}
+
+/* ---------- 6. SCROLL UP BUTTON (desktop) ---------- */
+@media screen and (min-width: 1023px) {
+  .scrollup {
+    --scrollup-gap: 2rem;
+    bottom: var(--scrollup-gap);
+  }
+}
+
+@media screen and (min-width: 2560px) {
+  .scrollup {
+    --scrollup-gap: 3rem;
+    width: 4rem;
+    height: 4rem;
+  }
+
+  .scrollup__icon {
+    font-size: 2.25rem;
+  }
+}
+
+/* ---------- 7. PARALLAX HOME ---------- */
+/* Bentuk dekoratif di latar Home, digerakkan oleh assets/js/parallax.js */
+.home {
+  position: relative;
+  overflow: clip;
+}
+
+.home__container {
+  position: relative;
+  z-index: 1;
+}
+
+.parallax {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.parallax__shape {
+  position: absolute;
+  will-change: translate;
+}
+
+/* Lingkaran besar, warna utama transparan */
+.parallax__shape--circle {
+  width: 22rem;
+  height: 22rem;
+  top: -6rem;
+  right: -8rem;
+  border-radius: 50%;
+  background-color: var(--first-color);
+  opacity: 0.08;
+}
+
+/* Cincin, aksen sky blue */
+.parallax__shape--ring {
+  width: 9rem;
+  height: 9rem;
+  bottom: 8%;
+  left: 4%;
+  border-radius: 50%;
+  border: 2px solid var(--first-color-second);
+  opacity: 0.35;
+}
+
+/* Pola titik-titik */
+.parallax__shape--dots {
+  width: 7rem;
+  height: 7rem;
+  top: 18%;
+  left: 42%;
+  background-image: radial-gradient(var(--first-color-second) 2px, transparent 2.5px);
+  background-size: 1rem 1rem;
+  opacity: 0.35;
+}
+
+/* Kotak membulat, sedikit miring */
+.parallax__shape--square {
+  width: 3.5rem;
+  height: 3.5rem;
+  bottom: 22%;
+  right: 12%;
+  border-radius: 0.9rem;
+  border: 2px solid var(--first-color);
+  opacity: 0.25;
+  rotate: 18deg;
+}
+
+
+/* Mobile: bentuk lebih kecil agar tidak menutupi konten */
+@media screen and (max-width: 767px) {
+  .parallax__shape--circle {
+    width: 14rem;
+    height: 14rem;
+    top: -4rem;
+    right: -6rem;
+  }
+
+  .parallax__shape--ring {
+    width: 6rem;
+    height: 6rem;
+  }
+
+  .parallax__shape--dots {
+    top: 10%;
+    left: 55%;
+  }
+}
+
+@media screen and (min-width: 2560px) {
+  .parallax__shape--circle {
+    width: 40rem;
+    height: 40rem;
+  }
+
+  .parallax__shape--ring {
+    width: 16rem;
+    height: 16rem;
+  }
+}
+
+/* Ikon dekoratif melayang di latar Home (ikut parallax scroll + mouse) */
+.parallax__icon {
+  position: absolute;
+  font-size: 2rem;
+  color: var(--first-color);
+  opacity: 0.22;
+  will-change: translate;
+}
+
+.parallax__icon--accent {
+  color: var(--first-color-second);
+  opacity: 0.3;
+}
+
+.parallax__icon--1 { top: 16%; left: 30%; }               /* database   */
+.parallax__icon--2 { top: 10%; right: 32%; }              /* chart line */
+.parallax__icon--3 { bottom: 14%; left: 34%; }            /* kode       */
+.parallax__icon--4 { bottom: 10%; right: 40%; }           /* pie chart  */
+.parallax__icon--5 { top: 42%; right: 3%; }               /* cloud      */
+.parallax__icon--6 { top: 30%; left: 12%; font-size: 1.5rem; } /* sitemap */
+
+.parallax__shape,
+.parallax__icon,
+.home__img,
+.home__data,
+.home__social {
+  will-change: translate;
+}
+
+/* Mobile: ikon lebih kecil & sebagian disembunyikan agar tidak ramai */
+@media screen and (max-width: 767px) {
+  .parallax__icon {
+    font-size: 1.5rem;
+    opacity: 0.18;
+  }
+
+  .parallax__icon--1 { top: 6%; left: 22%; }
+  .parallax__icon--2 { top: 40%; right: 6%; }
+  .parallax__icon--3 { bottom: 6%; left: 8%; }
+  .parallax__icon--4 { bottom: 30%; right: 8%; }
+  .parallax__icon--5,
+  .parallax__icon--6 {
+    display: none;
+  }
+}
+
+@media screen and (min-width: 2560px) {
+  .parallax__icon {
+    font-size: 3.5rem;
+  }
+
+  .parallax__icon--6 {
+    font-size: 2.75rem;
+  }
+}
+
+/* ---------- 8. ABOUT LAYOUT ---------- */
+/* Kiri: foto + lencana | Kanan: deskripsi (kata kunci berwarna), daftar informasi, tombol */
+.about__info .about__description {
+  margin-bottom: var(--mb-2);
+  line-height: 1.7;
+}
+
+.about__description strong {
+  color: var(--first-color);
+  font-weight: var(--font-semi-bold);
+}
+
+/* Foto + lencana melayang */
+.about__photo {
+  position: relative;
+  display: inline-block;
+  width: min(500px, 100%);
+}
+
+.about__photo .about__img {
+  display: block;
+  width: 100%;
+  margin: 0;
+}
+
+.about__badge {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: 0.75rem;
+  font-size: var(--small-font-size);
+  font-weight: var(--font-medium);
+  white-space: nowrap;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+
+.about__badge--role {
+  top: 1.25rem;
+  right: 0.75rem;
+  background-color: var(--first-color);
+  color: var(--first-color-lighter);
+}
+
+.about__badge--status {
+  bottom: 1.25rem;
+  left: 0.75rem;
+  background-color: var(--container-color);
+  color: var(--title-color);
+}
+
+/* Titik hijau "online" dengan denyut halus */
+.about__badge-dot {
+  position: relative;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background-color: hsl(152, 65%, 42%);
+}
+
+.about__badge-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background-color: inherit;
+  animation: badge-ping 2s ease-out infinite;
+}
+
+@keyframes badge-ping {
+  0%   { transform: scale(1);   opacity: 0.7; }
+  100% { transform: scale(2.6); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about__badge-dot::after {
+    animation: none;
+  }
+}
+
+/* Daftar informasi dengan garis pemisah */
+.about__list {
+  display: grid;
+  margin-bottom: var(--mb-0-5);
+}
+
+.about__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--input-color);
+  font-size: var(--normal-font-size);
+}
+
+.about__row:last-child {
+  border-bottom: none;
+}
+
+.about__row-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-color-light);
+  font-size: var(--small-font-size);
+}
+
+.about__row-label .uil {
+  font-size: 1.15rem;
+  color: var(--first-color-second);
+}
+
+.about__row-value {
+  color: var(--title-color);
+  font-weight: var(--font-medium);
+  text-align: right;
+  word-break: break-word;
+}
+
+a.about__row-value:hover {
+  color: var(--first-color);
+}
+
+@media screen and (min-width: 767px) {
+  .about__container {
+    align-items: center;
+  }
+
+  .about__img {
+    margin-bottom: 0;
+  }
+
+  .about__photo {
+    width: 85%;
+  }
+
+  /* Desktop: lencana sedikit keluar dari tepi foto */
+  .about__badge--role {
+    right: -1.25rem;
+  }
+
+  .about__badge--status {
+    left: -1.25rem;
+  }
+}
+
+@media screen and (min-width: 2560px) {
+  .about__badge {
+    font-size: 1.5rem;
+    padding: 0.9rem 1.5rem;
+  }
+
+  .about__row,
+  .about__row-label {
+    font-size: 1.75rem;
+  }
+
+  .about__row-label .uil {
+    font-size: 2.25rem;
+  }
+}
+
+/* ---------- 9. CONTACT FORM ---------- */
+:root {
+  --error-color: hsl(0, 70%, 50%);
+}
+
+html.dark-theme {
+  --error-color: hsl(0, 80%, 68%);
+}
+
+/* Tombol <button> tampil sama seperti tombol <a class="button">
+   (:where = specificity 0, ukuran font tetap ikut aturan .button--flex) */
+:where(button.button) {
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: inherit;
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.contact__form-input:focus {
+  border-color: var(--first-color);
+}
+
+.contact__form-input.is-invalid {
+  border-color: var(--error-color);
+}
+
+.contact__send {
+  align-items: center;
+  gap: 1rem;
+}
+
+.contact__status {
+  flex: 1;
+  font-size: var(--small-font-size);
+  color: var(--text-color-light);
+}
+
+.contact__status[data-type="success"] {
+  color: var(--first-color-second);
+}
+
+.contact__status[data-type="error"] {
+  color: var(--error-color);
+}
+
+/* Honeypot anti-spam: tersembunyi dari pengunjung */
+.contact__honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+/* ---------- 10. TEMA WARNA ---------- */
+/* Tombol palet di navbar mengganti warna seluruh website (judul, tombol, ikon,
+   link, tag, latar, bentuk parallax, dll). Setiap tema punya versi Light & Dark.
+   Tema Navy = warna bawaan di style.css, jadi tidak perlu ditulis di sini.
+   Atribut data-color di <html> diatur oleh assets/js/color-theme.js.
+   Semua tema sudah dicek kontrasnya (WCAG AA, minimal 4.5:1). */
+
+/* Warna swatch di menu (kiri = light, kanan = dark) */
+:root {
+  --swatch-navy-l: hsl(215, 47%, 30%);  --swatch-navy-d: hsl(208, 59%, 66%);
+  --swatch-green-l: hsl(158, 52%, 24%);  --swatch-green-d: hsl(152, 42%, 55%);
+  --swatch-purple-l: hsl(262, 37%, 44%);  --swatch-purple-d: hsl(262, 59%, 76%);
+  --swatch-rose-l: hsl(345, 47%, 38%);  --swatch-rose-d: hsl(345, 59%, 72%);
+  --swatch-orange-l: hsl(24, 61%, 34%);  --swatch-orange-d: hsl(32, 63%, 60%);
+  --swatch-teal-l: hsl(185, 58%, 24%);  --swatch-teal-d: hsl(178, 46%, 52%);
+}
+
+/* Green */
+html:not(.dark-theme)[data-color="green"] {
+  --first-color: hsl(158, 52%, 24%);
+  --first-color-second: hsl(175, 58%, 26%);
+  --first-color-alt: hsl(158, 48%, 34%);
+  --first-color-lighter: #fff;
+  --title-color: hsl(155, 40%, 13%);
+  --text-color: hsl(155, 15%, 26%);
+  --text-color-light: hsl(155, 12%, 42%);
+  --input-color: hsl(155, 49%, 94%);
+  --body-color: hsl(155, 30%, 97%);
+  --container-color: #fff;
+  --scroll-bar-color: hsl(155, 20%, 90%);
+  --scroll-thumb-color: hsl(155, 15%, 62%);
+}
+
+html.dark-theme[data-color="green"] {
+  --first-color: hsl(152, 42%, 55%);
+  --first-color-second: hsl(170, 46%, 55%);
+  --first-color-alt: hsl(152, 38%, 63%);
+  --first-color-lighter: hsl(155, 40%, 8%);
+  --title-color: hsl(155, 20%, 95%);
+  --text-color: hsl(155, 14%, 85%);
+  --text-color-light: hsl(155, 12%, 68%);
+  --input-color: hsl(155, 22%, 18%);
+  --body-color: hsl(155, 22%, 8%);
+  --container-color: hsl(155, 19%, 13%);
+  --scroll-bar-color: hsl(155, 14%, 14%);
+  --scroll-thumb-color: hsl(155, 18%, 34%);
+}
+
+/* Purple */
+html:not(.dark-theme)[data-color="purple"] {
+  --first-color: hsl(262, 37%, 44%);
+  --first-color-second: hsl(285, 40%, 40%);
+  --first-color-alt: hsl(262, 34%, 54%);
+  --first-color-lighter: #fff;
+  --title-color: hsl(262, 40%, 13%);
+  --text-color: hsl(262, 15%, 26%);
+  --text-color-light: hsl(262, 12%, 42%);
+  --input-color: hsl(262, 49%, 94%);
+  --body-color: hsl(262, 30%, 97%);
+  --container-color: #fff;
+  --scroll-bar-color: hsl(262, 20%, 90%);
+  --scroll-thumb-color: hsl(262, 15%, 62%);
+}
+
+html.dark-theme[data-color="purple"] {
+  --first-color: hsl(262, 59%, 76%);
+  --first-color-second: hsl(290, 49%, 74%);
+  --first-color-alt: hsl(262, 56%, 84%);
+  --first-color-lighter: hsl(262, 40%, 8%);
+  --title-color: hsl(262, 20%, 95%);
+  --text-color: hsl(262, 14%, 85%);
+  --text-color-light: hsl(262, 12%, 68%);
+  --input-color: hsl(262, 22%, 18%);
+  --body-color: hsl(262, 22%, 8%);
+  --container-color: hsl(262, 19%, 13%);
+  --scroll-bar-color: hsl(262, 14%, 14%);
+  --scroll-thumb-color: hsl(262, 18%, 34%);
+}
+
+/* Rose */
+html:not(.dark-theme)[data-color="rose"] {
+  --first-color: hsl(345, 47%, 38%);
+  --first-color-second: hsl(12, 52%, 40%);
+  --first-color-alt: hsl(345, 43%, 48%);
+  --first-color-lighter: #fff;
+  --title-color: hsl(345, 40%, 13%);
+  --text-color: hsl(345, 15%, 26%);
+  --text-color-light: hsl(345, 12%, 42%);
+  --input-color: hsl(345, 49%, 94%);
+  --body-color: hsl(345, 30%, 97%);
+  --container-color: #fff;
+  --scroll-bar-color: hsl(345, 20%, 90%);
+  --scroll-thumb-color: hsl(345, 15%, 62%);
+}
+
+html.dark-theme[data-color="rose"] {
+  --first-color: hsl(345, 59%, 72%);
+  --first-color-second: hsl(14, 59%, 70%);
+  --first-color-alt: hsl(345, 56%, 80%);
+  --first-color-lighter: hsl(345, 40%, 8%);
+  --title-color: hsl(345, 20%, 95%);
+  --text-color: hsl(345, 14%, 85%);
+  --text-color-light: hsl(345, 12%, 68%);
+  --input-color: hsl(345, 22%, 18%);
+  --body-color: hsl(345, 22%, 8%);
+  --container-color: hsl(345, 19%, 13%);
+  --scroll-bar-color: hsl(345, 14%, 14%);
+  --scroll-thumb-color: hsl(345, 18%, 34%);
+}
+
+/* Orange */
+html:not(.dark-theme)[data-color="orange"] {
+  --first-color: hsl(24, 61%, 34%);
+  --first-color-second: hsl(38, 65%, 28%);
+  --first-color-alt: hsl(24, 58%, 44%);
+  --first-color-lighter: #fff;
+  --title-color: hsl(30, 40%, 13%);
+  --text-color: hsl(30, 15%, 26%);
+  --text-color-light: hsl(30, 12%, 42%);
+  --input-color: hsl(30, 56%, 94%);
+  --body-color: hsl(30, 30%, 97%);
+  --container-color: #fff;
+  --scroll-bar-color: hsl(30, 20%, 90%);
+  --scroll-thumb-color: hsl(30, 15%, 62%);
+}
+
+html.dark-theme[data-color="orange"] {
+  --first-color: hsl(32, 63%, 60%);
+  --first-color-second: hsl(45, 63%, 58%);
+  --first-color-alt: hsl(32, 59%, 68%);
+  --first-color-lighter: hsl(30, 40%, 8%);
+  --title-color: hsl(30, 20%, 95%);
+  --text-color: hsl(30, 14%, 85%);
+  --text-color-light: hsl(30, 12%, 68%);
+  --input-color: hsl(30, 22%, 18%);
+  --body-color: hsl(30, 22%, 8%);
+  --container-color: hsl(30, 19%, 13%);
+  --scroll-bar-color: hsl(30, 14%, 14%);
+  --scroll-thumb-color: hsl(30, 18%, 34%);
+}
+
+/* Teal */
+html:not(.dark-theme)[data-color="teal"] {
+  --first-color: hsl(185, 58%, 24%);
+  --first-color-second: hsl(198, 58%, 32%);
+  --first-color-alt: hsl(185, 54%, 34%);
+  --first-color-lighter: #fff;
+  --title-color: hsl(185, 40%, 13%);
+  --text-color: hsl(185, 15%, 26%);
+  --text-color-light: hsl(185, 12%, 42%);
+  --input-color: hsl(185, 49%, 94%);
+  --body-color: hsl(185, 30%, 97%);
+  --container-color: #fff;
+  --scroll-bar-color: hsl(185, 20%, 90%);
+  --scroll-thumb-color: hsl(185, 15%, 62%);
+}
+
+html.dark-theme[data-color="teal"] {
+  --first-color: hsl(178, 46%, 52%);
+  --first-color-second: hsl(192, 52%, 62%);
+  --first-color-alt: hsl(178, 42%, 60%);
+  --first-color-lighter: hsl(185, 40%, 8%);
+  --title-color: hsl(185, 20%, 95%);
+  --text-color: hsl(185, 14%, 85%);
+  --text-color-light: hsl(185, 12%, 68%);
+  --input-color: hsl(185, 22%, 18%);
+  --body-color: hsl(185, 22%, 8%);
+  --container-color: hsl(185, 19%, 13%);
+  --scroll-bar-color: hsl(185, 14%, 14%);
+  --scroll-thumb-color: hsl(185, 18%, 34%);
+}
+
+/* Perpindahan warna yang halus */
+body {
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* Tombol & menu */
+.color-picker {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-right: var(--mb-1);
+}
+
+.color-picker__btn {
+  display: flex;
+  align-items: center;
+  background: none;
+  border: none;
+  font-size: 1.25rem;
+  color: var(--title-color);
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.color-picker__btn:hover,
+.color-picker__btn[aria-expanded="true"] {
+  color: var(--first-color);
+}
+
+/* Mobile: navbar di bawah -> menu muncul di tengah layar, tepat di atas navbar */
+.color-picker__menu {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--header-height) + 0.75rem);
+  z-index: var(--z-modal);
+  width: max-content;
+  padding: 1rem;
+  border-radius: 1rem;
+  background-color: var(--container-color);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.18);
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 0.5rem);
+  transition: opacity 0.25s, visibility 0.25s, transform 0.25s;
+}
+
+.color-picker__menu.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
+.color-picker__title {
+  display: block;
+  margin-bottom: 0.75rem;
+  font-size: var(--small-font-size);
+  font-weight: var(--font-medium);
+  color: var(--title-color);
+}
+
+.color-picker__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 4.25rem);
+  gap: 0.75rem 0.5rem;
+}
+
+.color-picker__option {
+  display: grid;
+  justify-items: center;
+  gap: 0.35rem;
+  background: none;
+  border: none;
+  font-family: var(--body-font);
+  cursor: pointer;
+}
+
+/* Lingkaran dibelah dua: kiri-atas = warna light, kanan-bawah = warna dark */
+.color-picker__swatch {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--sw-l) 50%, var(--sw-d) 50%);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.color-picker__option:hover .color-picker__swatch {
+  transform: scale(1.08);
+}
+
+.color-picker__option[aria-checked="true"] .color-picker__swatch {
+  box-shadow: 0 0 0 2px var(--container-color), 0 0 0 4px var(--title-color);
+}
+
+.color-picker__name {
+  font-size: var(--smaller-font-size);
+  color: var(--text-color);
+}
+
+.color-picker__option[aria-checked="true"] .color-picker__name {
+  color: var(--first-color);
+  font-weight: var(--font-medium);
+}
+
+.color-picker__option[data-color="navy"] .color-picker__swatch { --sw-l: var(--swatch-navy-l); --sw-d: var(--swatch-navy-d); }
+.color-picker__option[data-color="green"] .color-picker__swatch { --sw-l: var(--swatch-green-l); --sw-d: var(--swatch-green-d); }
+.color-picker__option[data-color="purple"] .color-picker__swatch { --sw-l: var(--swatch-purple-l); --sw-d: var(--swatch-purple-d); }
+.color-picker__option[data-color="rose"] .color-picker__swatch { --sw-l: var(--swatch-rose-l); --sw-d: var(--swatch-rose-d); }
+.color-picker__option[data-color="orange"] .color-picker__swatch { --sw-l: var(--swatch-orange-l); --sw-d: var(--swatch-orange-d); }
+.color-picker__option[data-color="teal"] .color-picker__swatch { --sw-l: var(--swatch-teal-l); --sw-d: var(--swatch-teal-d); }
+
+/* Tablet & desktop: navbar di atas -> menu turun dari tombol */
+@media screen and (min-width: 767px) {
+  .color-picker {
+    margin-right: var(--mb-0-75);
+  }
+
+  .color-picker__menu {
+    position: absolute;
+    left: auto;
+    right: -0.5rem;
+    bottom: auto;
+    top: calc(100% + 0.9rem);
+    transform: translateY(-0.5rem);
+  }
+
+  .color-picker__menu.show {
+    transform: translateY(0);
+  }
+}
+
+@media screen and (min-width: 2560px) {
+  .color-picker__btn {
+    font-size: 2.5rem;
+  }
+
+  .color-picker__grid {
+    grid-template-columns: repeat(3, 7rem);
+  }
+
+  .color-picker__swatch {
+    width: 4rem;
+    height: 4rem;
+  }
+
+  .color-picker__title,
+  .color-picker__name {
+    font-size: 1.25rem;
+  }
+}
+
+/* ---------- 11. EFEK TAMPILAN ---------- */
+/* Diatur oleh assets/js/effects.js. Semua warna ikut tema & dark mode. */
+
+/* Cegah halaman bisa digeser ke samping di HP
+   (mis. saat animasi masuk foto Home melewati tepi layar) */
+html,
+body {
+  overflow-x: clip;
+}
+
+/* -- Progres scroll: garis tipis di atas layar -- */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: calc(var(--z-fixed) + 1);
+  width: 100%;
+  height: 3px;
+  background-color: var(--first-color);
+  transform: scaleX(var(--scroll-progress, 0));
+  transform-origin: left center;
+  pointer-events: none;
+}
+
+/* -- Progres scroll: cincin di tombol panah atas -- */
+.scrollup__ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.scrollup__ring rect {
+  fill: none;
+  stroke: var(--first-color-lighter);
+  stroke-width: 3;
+  stroke-linecap: round;
+  opacity: 0.85;
+}
+
+/* -- Angka pencapaian di Home -- */
+.stats {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  margin-top: var(--mb-2-5);
+}
+
+.stats__item {
+  display: grid;
+  justify-items: center;
+  gap: 0.25rem;
+  padding: 1rem 0.5rem;
+  border-radius: 1rem;
+  background-color: var(--container-color);
+  text-align: center;
+}
+
+.stats__number {
+  font-size: var(--h1-font-size);
+  font-weight: var(--font-semi-bold);
+  line-height: 1;
+  color: var(--first-color);
+  font-variant-numeric: tabular-nums;
+}
+
+.stats__label {
+  font-size: var(--smaller-font-size);
+  color: var(--text-color-light);
+}
+
+/* -- Pita tools berjalan -- */
+.tools {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1.5rem 0;
+  overflow: hidden;
+  /* tepi kiri & kanan memudar */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+
+.tools__track {
+  display: flex;
+  width: max-content;
+  animation: tools-scroll 45s linear infinite;
+}
+
+.tools__track--reverse {
+  animation-direction: reverse;
+  animation-duration: 50s;
+}
+
+.tools:hover .tools__track {
+  animation-play-state: paused;
+}
+
+.tools__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-right: 0.75rem;
+  padding: 0.5rem 1.1rem;
+  border-radius: 2rem;
+  background-color: var(--container-color);
+  border: 1px solid var(--input-color);
+  font-size: var(--small-font-size);
+  font-weight: var(--font-medium);
+  color: var(--title-color);
+  white-space: nowrap;
+}
+
+.tools__item::before {
+  content: "";
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background-color: var(--first-color-second);
+}
+
+@keyframes tools-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* -- Kurangi animasi: pita diam & tersusun rapi -- */
+@media (prefers-reduced-motion: reduce) {
+  .tools {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .tools__track {
+    width: auto;
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 0.75rem;
+    animation: none;
+  }
+
+  .tools__item--clone {
+    display: none;
+  }
+}
+
+/* Desktop: kartu angka membentang selebar area konten */
+@media screen and (min-width: 1023px) {
+  .stats {
+    gap: 1.5rem;
+  }
+
+  .stats__item {
+    padding: 1.25rem 1rem;
+  }
+
+  .stats__number {
+    font-size: 2.5rem;
+  }
+
+  .stats__label {
+    font-size: var(--small-font-size);
+  }
+}
+
+@media screen and (min-width: 2560px) {
+  .scroll-progress {
+    height: 5px;
+  }
+
+  .stats__number {
+    font-size: 4.5rem;
+  }
+
+  .stats__label,
+  .tools__item {
+    font-size: 1.5rem;
+  }
+}
+
+/* ---------- MEDIA QUERIES ---------- */
+/* Desktop: master-detail, detail project aktif tampil di panel kanan */
+@media screen and (min-width: 1023px) {
+  .projects__panel {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: 1.5rem;
+    height: 32rem;
+  }
+
+  .projects__list {
+    max-height: none;
+    height: 100%;
+  }
+
+  .project__item.is-active .project__body {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: calc((100% - 1.5rem) * 0.4 + 1.5rem);
+    height: 100%;
+    overflow-y: auto;
+    align-content: start;
+    background-color: var(--container-color);
+    border-radius: 1rem;
+    padding: 1.75rem;
+  }
+
+  .project__body .project__client {
+    display: flex;
+  }
+
+  .project__body .project__title {
+    display: block;
+  }
+}
+
+@media screen and (min-width: 1440px) {
+  .projects__panel {
+    height: 34rem;
+  }
+}
+
+@media screen and (min-width: 2560px) {
+  .lang-btn {
+    font-size: 1.5rem;
+    padding: 0.4rem 1rem;
+  }
+}
+
+/* ---------- 12. QUALIFICATION TIMELINE (zigzag + pin scroll) ---------- */
+/* Mobile: navbar di bawah layar → area pin dikurangi tinggi navbar bawah.
+   Tablet/desktop: navbar di atas → pin mulai di bawah navbar. */
+.qualification {
+  --qual-top: 0px;
+  --qual-bottom: var(--header-height);
+  --qual-work: var(--first-color);
+  --qual-edu: var(--first-color-second);
+  --qual-line: color-mix(in srgb, var(--first-color) 18%, transparent);
+}
+
+.qual-legend {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin-top: -1.5rem;
+  margin-bottom: 0.5rem;
+  font-size: var(--small-font-size);
+  color: var(--text-color-light);
+}
+.qual-legend__item { display: inline-flex; align-items: center; gap: 0.35rem; }
+.qual-legend__item i { font-size: 1.1em; }
+.qual-legend__item--work i { color: var(--qual-work); }
+.qual-legend__item--edu i { color: var(--qual-edu); }
+
+.qual-viewport { position: relative; }
+.qual-track {
+  position: relative;
+  padding: 1.5rem 0 2.5rem;
+  will-change: transform;
+}
+
+/* Garis tengah + isian progres */
+.qual-line {
+  position: absolute;
+  top: 1.5rem;
+  bottom: 2.5rem;
+  left: 1.125rem;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--qual-line);
+  transform: translateX(-50%);
+}
+.qual-line__fill {
+  display: block;
+  width: 100%;
+  height: 0;
+  max-height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(var(--qual-work), var(--qual-edu));
+  transition: height 0.35s ease-out;
+}
+
+.qual-timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  row-gap: 1.25rem;
+}
+
+.qual-item {
+  position: relative;
+  padding-left: 3rem;
+  color: var(--qual-work);
+}
+.qual-item--edu { color: var(--qual-edu); }
+
+/* Titik ber-ikon di garis */
+.qual-item__dot {
+  position: absolute;
+  left: 1.125rem;
+  top: 1rem;
+  width: 2.25rem;
+  height: 2.25rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  background: var(--body-color);
+  font-size: 1.1rem;
+  transform: translateX(-50%);
+  transition: background-color 0.4s, color 0.4s, box-shadow 0.4s;
+  z-index: 1;
+}
+.qual-item.is-active .qual-item__dot {
+  background: currentColor;
+  box-shadow: 0 0 0 5px color-mix(in srgb, currentColor 18%, transparent);
+}
+.qual-item.is-active .qual-item__dot i { color: var(--first-color-lighter); }
+
+/* Kartu */
+.qual-card {
+  background: var(--container-color);
+  border: 1px solid var(--qual-line);
+  border-radius: 0.875rem;
+  padding: 1rem 1.25rem;
+  box-shadow: 0 6px 20px -12px color-mix(in srgb, var(--first-color) 45%, transparent);
+  color: var(--text-color);
+  opacity: 0.45;
+  transform: translateY(14px) scale(0.98);
+  transition: opacity 0.5s ease, transform 0.5s ease, border-color 0.4s;
+}
+.qual-item.is-active .qual-card {
+  opacity: 1;
+  transform: none;
+  border-color: color-mix(in srgb, currentColor 40%, transparent);
+}
+.qual-card__head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.5rem;
+}
+.qual-card__type,
+.qual-card__now {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: var(--smaller-font-size);
+  font-weight: var(--font-medium);
+  padding: 0.15rem 0.6rem;
+  border-radius: 1rem;
+}
+.qual-item--work .qual-card__type { color: var(--qual-work); background: color-mix(in srgb, var(--qual-work) 12%, transparent); }
+.qual-item--edu .qual-card__type  { color: var(--qual-edu);  background: color-mix(in srgb, var(--qual-edu) 12%, transparent); }
+.qual-card__now {
+  color: var(--first-color-lighter);
+  background: var(--qual-work);
+}
+.qual-card .qualification__subtitle {
+  display: block;
+  font-size: var(--small-font-size);
+  color: var(--text-color-light);
+}
+.qual-card .qualification__box {
+  display: grid;
+  gap: 0.2rem;
+  margin: 0.6rem 0 0;
+  padding: 0.6rem 0 0;
+  border-bottom: 0;
+  border-top: 1px dashed var(--qual-line);
+}
+
+/* Mode pin aktif (diatur qualification.js) */
+.qual-pin--active .qual-sticky {
+  position: sticky;
+  top: var(--qual-top);
+  height: calc(100vh - var(--qual-top) - var(--qual-bottom));
+  height: calc(100svh - var(--qual-top) - var(--qual-bottom));
+  display: flex;
+  flex-direction: column;
+  padding-top: 1rem;
+}
+.qual-pin--active .qual-viewport {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 1.5rem, #000 calc(100% - 3rem), transparent 100%);
+          mask-image: linear-gradient(to bottom, transparent 0, #000 1.5rem, #000 calc(100% - 3rem), transparent 100%);
+}
+
+/* Tablet & desktop: zigzag kiri–kanan di garis tengah */
+@media screen and (min-width: 767px) {
+  .qualification {
+    --qual-top: var(--nav-h);
+    --qual-bottom: 0px;
+  }
+  .qual-line,
+  .qual-item__dot { left: 50%; }
+
+  .qual-timeline { row-gap: 0; }
+  .qual-item {
+    width: 50%;
+    padding-left: 0;
+  }
+  .qual-item + .qual-item { margin-top: -2rem; } /* kartu saling “mengunci” agar lebih pendek */
+  .qual-item--left {
+    padding-right: 3rem;
+    text-align: right;
+  }
+  .qual-item--left .qual-card__head { justify-content: flex-end; }
+  .qual-item--right {
+    margin-left: 50%;
+    padding-left: 3rem;
+  }
+  .qual-item--left .qual-item__dot  { left: 100%; }
+  .qual-item--right .qual-item__dot { left: 0; }
+
+  /* panah kecil kartu ke arah garis */
+  .qual-card { position: relative; }
+  .qual-card::after {
+    content: "";
+    position: absolute;
+    top: 1.65rem;
+    width: 0.75rem;
+    height: 0.75rem;
+    background: inherit;
+    border: inherit;
+    transform: rotate(45deg);
+  }
+  .qual-item--left .qual-card::after  { right: -0.42rem; border-left: 0; border-bottom: 0; }
+  .qual-item--right .qual-card::after { left: -0.42rem; border-right: 0; border-top: 0; }
+  .qual-item--left .qual-card__head,
+  .qual-item--right .qual-card__head { position: relative; }
+}
+
+@media screen and (min-width: 1440px) {
+  .qual-card { padding: 1.25rem 1.5rem; }
+  .qual-item--left { padding-right: 4rem; }
+  .qual-item--right { padding-left: 4rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qual-card,
+  .qual-item__dot,
+  .qual-line__fill { transition: none; }
+  .qual-card { opacity: 1; transform: none; }
+}
+
+
+/* ---------- 13. PROJECTS v2 (grup per client + pencarian + detail ber-header tema) ---------- */
+.projects__container {
+  --live: hsl(145, 60%, 36%);
+  --proj-tint: color-mix(in srgb, var(--first-color) 7%, transparent);
+}
+html.dark-theme .projects__container { --live: hsl(145, 55%, 55%); }
+
+/* Toolbar: pencarian + filter client */
+.projects__toolbar { flex-wrap: wrap; gap: 0.75rem 1rem; }
+.projects__search {
+  position: relative;
+  flex: 1 1 16rem;
+  max-width: 30rem;
+}
+.projects__search .uil {
+  position: absolute;
+  left: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.1rem;
+  color: var(--first-color);
+  pointer-events: none;
+}
+.projects__search-input {
+  width: 100%;
+  font-family: var(--body-font);
+  font-size: var(--small-font-size);
+  color: var(--title-color);
+  background-color: var(--container-color);
+  border: 1px solid var(--first-color);
+  border-radius: 0.5rem;
+  padding: 0.5rem 0.75rem 0.5rem 2.25rem;
+  outline: none;
+}
+.projects__search-input::placeholder { color: var(--text-color-light); }
+.projects__search-input:focus { box-shadow: 0 0 0 2px var(--input-color); }
+.projects__filter {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex: 1 1 14rem;
+}
+.projects__filter .projects__select { max-width: none; }
+@media screen and (min-width: 1023px) {
+  .projects__filter { flex: 0 1 22rem; margin-left: auto; }
+}
+
+/* Judul grup client (menempel saat list di-scroll) */
+.project__group {
+  position: sticky;
+  top: -0.5rem;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin: 0 -0.5rem;
+  padding: 0.7rem 1.25rem 0.45rem;
+  font-size: var(--smaller-font-size);
+  font-weight: var(--font-semi-bold);
+  letter-spacing: 0.02em;
+  color: var(--first-color);
+  background-color: var(--container-color);
+  border-bottom: 1px solid var(--input-color);
+}
+.project__group[hidden] { display: none; }
+.project__group-count {
+  min-width: 1.5rem;
+  text-align: center;
+  padding: 0.05rem 0.5rem;
+  border-radius: 1rem;
+  background-color: var(--proj-tint);
+  font-weight: var(--font-medium);
+}
+.project__group + .project__item { border-top: 0; }
+
+/* Item list */
+.project__item.is-active .project__head {
+  background-color: var(--proj-tint);
+  box-shadow: inset 3px 0 0 var(--first-color);
+}
+.project__live {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--live);
+  font-weight: var(--font-medium);
+}
+.project__live::before,
+.project__badge::before {
+  content: "";
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: currentColor;
+  animation: proj-ping 1.8s ease-out infinite;
+}
+@keyframes proj-ping {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 55%, transparent); }
+  100% { box-shadow: 0 0 0 0.45rem transparent; }
+}
+.projects__empty {
+  padding: 1.5rem 1rem;
+  text-align: center;
+  font-size: var(--small-font-size);
+  color: var(--text-color-light);
+}
+.projects__empty[hidden] { display: none; }
+
+/* Detail: header tema (desktop) */
+.project__hero { display: none; }
+.project__content {
+  display: grid;
+  gap: 0.85rem;
+}
+.project__item.is-active .project__body { display: block; }
+
+.project__hero {
+  align-items: center;
+  gap: 0.9rem;
+  padding: 1.25rem 1.5rem;
+  color: var(--first-color-lighter);
+  background: linear-gradient(135deg, var(--first-color), var(--first-color-alt));
+}
+.project__initials {
+  flex-shrink: 0;
+  width: 3rem;
+  height: 3rem;
+  display: grid;
+  place-items: center;
+  border-radius: 0.75rem;
+  background-color: var(--first-color-lighter);
+  color: var(--first-color);
+  font-size: var(--smaller-font-size);
+  font-weight: var(--font-semi-bold);
+  letter-spacing: 0.03em;
+}
+.project__hero-text { flex: 1; min-width: 0; display: grid; gap: 0.2rem; }
+.project__hero .project__title { color: var(--first-color-lighter); }
+.project__hero .project__client {
+  display: block;
+  color: var(--first-color-lighter);
+  opacity: 0.85;
+  font-weight: 400;
+}
+.project__badge {
+  flex-shrink: 0;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.65rem;
+  border-radius: 1rem;
+  font-size: var(--smaller-font-size);
+  font-weight: var(--font-medium);
+  background-color: var(--first-color-lighter);
+  color: var(--live);
+}
+
+/* Kotak info: periode, lokasi, peran */
+.project__info {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+  gap: 0.6rem;
+}
+.project__info-box {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: 0.65rem;
+  background-color: var(--proj-tint);
+  border: 1px solid color-mix(in srgb, var(--first-color) 12%, transparent);
+}
+.project__info-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: var(--smaller-font-size);
+  color: var(--text-color-light);
+}
+.project__info-label .uil { color: var(--first-color); }
+.project__info-value {
+  font-size: var(--small-font-size);
+  font-weight: var(--font-medium);
+  color: var(--title-color);
+  line-height: 1.35;
+}
+
+/* Responsibilities bercentang */
+.project__resp {
+  list-style: none;
+  padding-left: 0;
+  gap: 0.45rem;
+}
+.project__resp li { display: flex; gap: 0.5rem; align-items: flex-start; }
+.project__resp .uil {
+  flex-shrink: 0;
+  font-size: 1.05rem;
+  line-height: 1.3;
+  color: var(--first-color);
+}
+
+/* Prev / Next */
+.project__nav { display: none; }
+
+@media screen and (min-width: 1023px) {
+  .project__item.is-active .project__body { padding: 0; }
+  .project__hero {
+    display: flex;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+  }
+  .project__body .project__client { display: block; }
+  .project__content { padding: 1.35rem 1.5rem 1.5rem; }
+
+  .project__nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 0.35rem;
+    padding-top: 0.9rem;
+    border-top: 1px dashed color-mix(in srgb, var(--first-color) 25%, transparent);
+  }
+  .project__nav-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.4rem 0.85rem;
+    font-family: var(--body-font);
+    font-size: var(--small-font-size);
+    font-weight: var(--font-medium);
+    color: var(--first-color);
+    background: none;
+    border: 1px solid var(--first-color);
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: background-color 0.25s, color 0.25s;
+  }
+  .project__nav-btn:hover {
+    background-color: var(--first-color);
+    color: var(--first-color-lighter);
+  }
+  .project__pos {
+    font-size: var(--smaller-font-size);
+    color: var(--text-color-light);
+  }
+
+  /* Transisi saat ganti project */
+  .project__item.is-active .project__hero,
+  .project__item.is-active .project__content {
+    animation: proj-in 0.35s ease both;
+  }
+  .project__item.is-active .project__content { animation-delay: 0.05s; }
+}
+@keyframes proj-in {
+  from { opacity: 0; transform: translateX(14px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project__live::before,
+  .project__badge::before,
+  .project__item.is-active .project__hero,
+  .project__item.is-active .project__content { animation: none; }
+}
+@media screen and (max-width: 1022px) {
+  .project__info { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .project__info-box:last-child { grid-column: 1 / -1; }
+}
+
+/* ---------- 14. CONTACT (panel ajakan + formulir, tombol salin/buka) ---------- */
+.contact__container { display: block; padding-bottom: 3rem; }
+
+.contact__panel {
+  display: grid;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  background-color: var(--container-color);
+  border: 1px solid color-mix(in srgb, var(--first-color) 14%, transparent);
+  box-shadow: 0 18px 40px -26px color-mix(in srgb, var(--first-color) 60%, transparent);
+}
+
+/* Panel kiri: warna tema */
+.contact__cta {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+  padding: 1.75rem 1.5rem;
+  color: var(--first-color-lighter);
+  background:
+    radial-gradient(circle at 110% -10%, color-mix(in srgb, var(--first-color-lighter) 16%, transparent) 0 30%, transparent 31%),
+    linear-gradient(150deg, var(--first-color), var(--first-color-alt));
+  --row-bg: color-mix(in srgb, var(--first-color-lighter) 10%, transparent);
+  --row-bd: color-mix(in srgb, var(--first-color-lighter) 18%, transparent);
+}
+.contact__open {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: 2rem;
+  font-size: var(--smaller-font-size);
+  font-weight: var(--font-medium);
+  color: hsl(145, 60%, 32%);
+  background-color: var(--first-color-lighter);
+}
+html.dark-theme .contact__open { color: hsl(145, 55%, 55%); }
+.contact__open-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: currentColor;
+  animation: proj-ping 1.8s ease-out infinite;
+}
+.contact__cta-title {
+  font-size: var(--h2-font-size);
+  font-weight: var(--font-semi-bold);
+  line-height: 1.3;
+  color: var(--first-color-lighter);
+}
+.contact__cta-note,
+.contact__location {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--small-font-size);
+  opacity: 0.9;
+}
+
+/* Baris kontak */
+.contact__list { display: grid; gap: 0.6rem; }
+.contact__row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0.6rem 0.6rem 0.7rem;
+  border-radius: 0.85rem;
+  background-color: var(--row-bg);
+  border: 1px solid var(--row-bd);
+  transition: background-color 0.25s;
+}
+.contact__row:hover { background-color: color-mix(in srgb, var(--first-color-lighter) 16%, transparent); }
+.contact__row-icon {
+  flex-shrink: 0;
+  width: 2.4rem;
+  height: 2.4rem;
+  display: grid;
+  place-items: center;
+  border-radius: 0.7rem;
+  font-size: 1.3rem;
+  color: var(--first-color);
+  background-color: var(--first-color-lighter);
+}
+.contact__row-text { flex: 1; min-width: 0; display: grid; }
+.contact__row-label { font-size: var(--smaller-font-size); opacity: 0.85; }
+.contact__row-value {
+  font-size: var(--small-font-size);
+  font-weight: var(--font-medium);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.contact__row-actions { display: flex; gap: 0.35rem; flex-shrink: 0; }
+.contact__icon-btn {
+  width: 2.1rem;
+  height: 2.1rem;
+  display: grid;
+  place-items: center;
+  border-radius: 0.6rem;
+  font-size: 1.1rem;
+  color: var(--first-color-lighter);
+  background-color: var(--row-bd);
+  border: 0;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, transform 0.2s;
+}
+.contact__icon-btn:hover,
+.contact__icon-btn:focus-visible {
+  background-color: var(--first-color-lighter);
+  color: var(--first-color);
+  outline: none;
+}
+.contact__icon-btn:active { transform: scale(0.92); }
+.contact__icon-btn.is-copied {
+  background-color: var(--first-color-lighter);
+  color: hsl(145, 60%, 32%);
+}
+
+/* Notifikasi salin (gaya B) */
+.contact__toast {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 -1.5rem -1.75rem;
+  padding: 0 1.5rem;
+  max-height: 0;
+  overflow: hidden;
+  font-size: var(--small-font-size);
+  font-weight: var(--font-medium);
+  color: hsl(145, 60%, 28%);
+  background-color: hsl(145, 55%, 90%);
+  transition: max-height 0.3s ease, padding 0.3s ease;
+}
+html.dark-theme .contact__toast { color: hsl(145, 55%, 70%); background-color: hsl(145, 35%, 16%); }
+.contact__toast.is-error { color: var(--error-color); background-color: color-mix(in srgb, var(--error-color) 14%, var(--container-color)); }
+.contact__toast.show { max-height: 3rem; padding: 0.75rem 1.5rem; }
+
+/* Panel kanan: formulir */
+.contact__panel .contact__content { padding: 1.75rem 1.5rem 1.5rem; }
+.contact__panel .contact__title { text-align: left; margin-bottom: 1.75rem; }
+.contact__panel .contact__form-tag { background-color: var(--container-color); }
+.contact__form-row { display: grid; column-gap: 1rem; }
+.contact__panel .contact__send { margin-top: -0.25rem; }
+
+@media screen and (min-width: 767px) {
+  .contact__form-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media screen and (min-width: 1023px) {
+  .contact__panel { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .contact__cta { padding: 2.25rem 2rem; gap: 1.15rem; }
+  .contact__toast { margin: 0 -2rem -2.25rem; padding: 0 2rem; }
+  .contact__toast.show { padding: 0.75rem 2rem; }
+  .contact__panel .contact__content { padding: 2.25rem 2rem 2rem; align-self: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contact__open-dot { animation: none; }
+}
+@media screen and (max-width: 480px) {
+  .contact__row-value { white-space: normal; overflow-wrap: anywhere; }
+}
+
+/* ---------- 15. FOOTER (minimalis, nama besar, tepi bergelombang) ---------- */
+.footer {
+  position: relative;
+  margin-top: 0;
+  text-align: left;
+  background: none;
+  color: var(--text-color);
+}
+.footer__wave {
+  display: block;
+  width: 100%;
+  height: clamp(3rem, 7vw, 6rem);
+  margin-bottom: -2px; /* hindari garis tipis antara gelombang & isi */
+}
+.footer__wave-back { fill: color-mix(in srgb, var(--first-color) 14%, var(--container-color)); }
+.footer__wave-front { fill: var(--container-color); }
+.footer__inner { background-color: var(--container-color); }
+.footer__container { padding: 1.25rem 0 1.5rem; }
+
+.footer__top,
+.footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+}
+.footer__description {
+  margin: 0;
+  font-size: var(--normal-font-size);
+  color: var(--text-color-light);
+}
+.footer__social { display: flex; gap: 0.5rem; margin: 0; }
+.footer__social-link {
+  width: 2.4rem;
+  height: 2.4rem;
+  display: grid;
+  place-items: center;
+  border-radius: 0.75rem;
+  font-size: 1.2rem;
+  color: var(--first-color);
+  background-color: color-mix(in srgb, var(--first-color) 10%, transparent);
+  transition: background-color 0.25s, color 0.25s, transform 0.25s;
+}
+.footer__social-link:hover,
+.footer__social-link:focus-visible {
+  background-color: var(--first-color);
+  color: var(--first-color-lighter);
+  transform: translateY(-3px);
+  outline: none;
+}
+
+/* Nama + tagline (kiri) */
+.footer__brand { display: grid; gap: 0.15rem; }
+.footer__title {
+  margin: 0;
+  font-size: var(--h2-font-size);
+  font-weight: var(--font-semi-bold);
+  color: var(--first-color);
+  line-height: 1.2;
+}
+
+.footer__bottom {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid color-mix(in srgb, var(--first-color) 15%, transparent);
+}
+.footer__copy,
+.footer__local {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin: 0;
+  font-size: var(--smaller-font-size);
+  color: var(--text-color-light);
+}
+.footer__local .uil { color: var(--first-color); }
+
+/* Sejajar dengan section lain (section punya padding samping 1rem di laptop) */
+@media screen and (min-width: 1023px) {
+  .footer__inner { padding: 0 1rem; }
+}
+/* Jam di kanan bawah tidak tertutup tombol panah ke atas */
+@media screen and (min-width: 767px) {
+  .footer__bottom { padding-right: 4rem; }
+}
+/* Tablet/desktop: navbar di atas → tidak perlu ruang kosong di bawah halaman,
+   footer menyentuh dasar layar */
+@media screen and (min-width: 767px) {
+  body { margin-bottom: 0; }
+}
+
+/* Mobile: navbar ada di bawah layar → beri ruang agar baris terakhir tidak tertutup */
+@media screen and (max-width: 766px) {
+  .footer__container { padding-bottom: 4.5rem; } /* ruang untuk tombol panah ke atas */
+  .footer__top,
+  .footer__bottom { justify-content: center; text-align: center; }
+}
+
+/* ---------- 16. KOMPAK: About, Projects & Contact muat 1 layar (laptop/desktop) ---------- */
+@media screen and (min-width: 1023px) {
+  /* ABOUT: foto lebih kecil (tinggi mengikuti layar), teks lebih rapat */
+  .about__container { align-items: center; }
+  .about__photo {
+    width: fit-content;
+    max-width: 100%;
+    justify-self: center;
+  }
+  .about__photo .about__img {
+    width: auto;
+    max-width: 100%;
+    height: clamp(17rem, calc(100svh - var(--nav-h) - 17rem), 26rem);
+    object-fit: cover;
+  }
+  .about__info .about__description {
+    margin-bottom: var(--mb-1);
+    line-height: 1.6;
+  }
+  .about__info-title { margin-bottom: 0.25rem; }
+  .about__row { padding: 0.5rem 0; }
+  .about__info { margin-bottom: 0; }
+  .about__buttons { margin-top: 1rem; padding-top: 0; }
+  #about .section__subtitle { margin-bottom: var(--mb-2); }
+
+  /* PROJECTS: tinggi panel menyesuaikan layar, isi tetap bisa di-scroll */
+  .projects__panel { height: clamp(22rem, calc(100svh - var(--nav-h) - 16.5rem), 34rem); }
+
+  /* CONTACT: lebih pendek */
+  .contact__container { padding-bottom: 0; }
+  .contact__cta { padding: 1.75rem 2rem; gap: 0.85rem; }
+  .contact__panel .contact__content { padding: 1.75rem 2rem 1.5rem; }
+  .contact__panel .contact__title { margin-bottom: 1.4rem; }
+  .contact__panel .contact__form-area { height: 8.5rem; }
+  .contact__toast { margin: 0 -2rem -1.75rem; }
+}
+
+/* CONTACT: baris kontak lebih bersih — tanpa kotak, dipisah garis tipis;
+   tombol salin & buka berupa ikon polos, menyala saat baris disorot */
+.contact__list { gap: 0; }
+.contact__row {
+  padding: 0.55rem 0;
+  border: 0;
+  border-bottom: 1px solid var(--row-bd);
+  border-radius: 0;
+  background: none;
+}
+.contact__row:last-child { border-bottom: 0; }
+.contact__row:hover { background: none; }
+.contact__row-icon {
+  width: 2.1rem;
+  height: 2.1rem;
+  font-size: 1.15rem;
+  border-radius: 0.6rem;
+}
+.contact__icon-btn {
+  width: 1.9rem;
+  height: 1.9rem;
+  font-size: 1.05rem;
+  background: none;
+  opacity: 0.6;
+  transition: opacity 0.2s, background-color 0.2s, color 0.2s;
+}
+.contact__row:hover .contact__icon-btn,
+.contact__icon-btn:focus-visible { opacity: 1; }
+.contact__icon-btn:hover {
+  opacity: 1;
+  background-color: var(--row-bg);
+  color: var(--first-color-lighter);
+}
+.contact__icon-btn.is-copied { opacity: 1; background: none; color: var(--first-color-lighter); }
+@media (hover: none) {
+  .contact__icon-btn { opacity: 0.9; }
+}
